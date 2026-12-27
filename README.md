@@ -76,3 +76,18 @@ For your resume, add the PDF to `public/` and set `links.resume` to its path, su
 7. Change the badge URL above to `https://github.com/OWNER/REPOSITORY/actions/workflows/deploy.yml/badge.svg`.
 
 Vite's `base` path is derived from `GITHUB_REPOSITORY` during Actions builds: a normal project repository receives `/<repository>/`, while a `username.github.io` repository receives `/`.
+
+## Animated background
+
+The full-screen code and digital-rain canvas is implemented in `src/components/HackerBackground.jsx` and mounted in `src/App.jsx`. Adjust its props there:
+
+```jsx
+<HackerBackground
+  speed={0.8}
+  opacity={0.2}
+  color="#00ff88"
+  cyanColor="#62e7ff"
+/>
+```
+
+The animation is capped at 30 FPS, pauses when the tab is hidden, adapts to screen size, and becomes static when reduced motion is enabled.
