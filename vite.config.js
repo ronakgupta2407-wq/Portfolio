@@ -4,9 +4,12 @@ import process from 'node:process';
 
 const repository = process.env.GITHUB_REPOSITORY?.split('/')[1];
 const owner = process.env.GITHUB_REPOSITORY?.split('/')[0];
+const isUserSite = repository === `${owner}.github.io`;
 const base =
   process.env.GITHUB_ACTIONS === 'true' && repository
-    ? `/${repository === owner ? '' : `${repository}/`}`
+    ? isUserSite
+      ? '/'
+      : `/${repository}/`
     : '/';
 
 export default defineConfig({
