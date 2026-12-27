@@ -151,8 +151,8 @@ button {
   padding-top: 132px;
 }
 
-.hacker-background-canvas,
-.hacker-background-overlay {
+.code-background-canvas,
+.code-background-overlay {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -160,12 +160,12 @@ button {
   pointer-events: none;
 }
 
-.hacker-background-canvas {
+.code-background-canvas {
   z-index: -2;
   display: block;
 }
 
-.hacker-background-overlay {
+.code-background-overlay {
   z-index: -1;
   background:
     repeating-linear-gradient(

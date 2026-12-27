@@ -40,7 +40,7 @@ function getColumnCount(width) {
   return Math.min(8, Math.max(5, Math.ceil(width / 285)));
 }
 
-export default function HackerBackground({
+export default function CodeBackground({
   speed = 0.8,
   opacity = 0.2,
   color = '#00ff88',
@@ -241,11 +241,11 @@ export default function HackerBackground({
     <>
       <canvas
         ref={canvasRef}
-        className="hacker-background-canvas"
+        className="code-background-canvas"
         style={{ opacity: Math.min(1, Math.max(0, opacity)) }}
         aria-hidden="true"
       />
-      <div className="hacker-background-overlay" aria-hidden="true" />
+      <div className="code-background-overlay" aria-hidden="true" />
     </>
   );
 }

@@ -79,10 +79,10 @@ Vite's `base` path is derived from `GITHUB_REPOSITORY` during Actions builds: a 
 
 ## Animated background
 
-The full-screen code and digital-rain canvas is implemented in `src/components/HackerBackground.jsx` and mounted in `src/App.jsx`. Adjust its props there:
+The full-screen code and digital-rain canvas is implemented in `src/components/CodeBackground.jsx` and mounted in `src/App.jsx`. Adjust its props there:
 
 ```jsx
-<HackerBackground
+<CodeBackground
   speed={0.8}
   opacity={0.2}
   color="#00ff88"

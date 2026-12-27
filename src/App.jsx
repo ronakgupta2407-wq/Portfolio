@@ -11,7 +11,7 @@ import {
 import { Menu, X } from 'lucide-react';
 import { portfolio } from './data/portfolio.js';
 import { getPaletteConfig } from './data/palettes.js';
-import HackerBackground from './components/HackerBackground.jsx';
+import CodeBackground from './components/CodeBackground.jsx';
 import Loader from './components/Loader.jsx';
 import CustomCursor from './components/CustomCursor.jsx';
 import CommandMenu from './components/CommandMenu.jsx';
@@ -173,7 +173,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="site-shell">
-        <HackerBackground
+        <CodeBackground
           speed={0.8}
           opacity={0.2}
           color="#00ff88"
