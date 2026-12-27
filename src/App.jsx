@@ -11,7 +11,7 @@ import {
 import { Menu, X } from 'lucide-react';
 import { portfolio } from './data/portfolio.js';
 import { getPaletteConfig } from './data/palettes.js';
-import WebGLScene from './components/WebGLScene.jsx';
+import HackerBackground from './components/HackerBackground.jsx';
 import Loader from './components/Loader.jsx';
 import CustomCursor from './components/CustomCursor.jsx';
 import CommandMenu from './components/CommandMenu.jsx';
@@ -173,7 +173,12 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="site-shell">
-        <WebGLScene palette={palette} reduceMotion={reduceMotion} />
+        <HackerBackground
+          speed={0.8}
+          opacity={0.2}
+          color="#00ff88"
+          cyanColor="#62e7ff"
+        />
 
         <motion.div className="top-progress" style={{ scaleX: progress }} aria-hidden="true" />
 
@@ -252,7 +257,7 @@ export default function App() {
 
           <MarqueeBand
             items={[
-              'Three.js Shaders',
+              'Interactive Code Canvas',
               'Systems Architecture',
               'CI/CD Automation',
               'Product Strategy',

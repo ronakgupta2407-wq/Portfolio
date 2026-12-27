@@ -101,7 +101,7 @@ export function AboutSection({ portfolio, reduceMotion }) {
     {
       idx: '03',
       title: 'Anti-Template Craft',
-      detail: 'Custom WebGL motion, deliberate typography, and sharp dark-room contrast.',
+      detail: 'Subtle canvas motion, deliberate typography, and sharp dark-room contrast.',
     },
   ];
 
@@ -194,7 +194,7 @@ export function ToolkitSection({ portfolio, reduceMotion }) {
 
   const slots = [
     { num: '01', name: 'Languages', detail: 'Core programming languages & problem-solving stack' },
-    { num: '02', name: 'Frontend & 3D', detail: 'React, motion systems, WebGL, and responsive interfaces' },
+    { num: '02', name: 'Frontend & Motion', detail: 'React, motion systems, canvas effects, and responsive interfaces' },
     { num: '03', name: 'Backend & Data', detail: 'APIs, databases, and scalable architecture' },
     { num: '04', name: 'DevOps & Tooling', detail: 'Git, CI/CD workflows, automated linting & builds' },
   ];

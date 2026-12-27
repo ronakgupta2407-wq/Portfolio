@@ -4,7 +4,7 @@
 
 /* ==========================================================================
    CARBON MONOLITH DESIGN SYSTEM
-   Pure dark architectural surfaces + zero yellow/cream + WebGL liquid chrome.
+   Dark architectural surfaces with a restrained code-rain background.
    Palettes: Crimson (default) · Emerald · Arctic
    ========================================================================== */
 
@@ -133,6 +133,7 @@ button {
 .site-shell {
   position: relative;
   min-height: 100vh;
+  isolation: isolate;
   overflow-x: clip;
 }
 
@@ -150,49 +151,32 @@ button {
   padding-top: 132px;
 }
 
-/* ==========================================================================
-   FULL-VIEWPORT THREE.JS WEBGL SHADER BACKGROUND
-   ========================================================================== */
-
-.webgl-layer {
+.hacker-background-canvas,
+.hacker-background-overlay {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  background: radial-gradient(circle at 70% 35%, var(--accent-soft), transparent 50%), var(--bg);
-  overflow: hidden;
 }
 
-.webgl-mount,
-.webgl-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
+.hacker-background-canvas {
+  z-index: -2;
   display: block;
 }
 
-.ambient-grid {
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 25% 100%;
-  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
-}
-
-.ambient-grain {
-  position: absolute;
-  inset: -40%;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grainDrift 9s steps(8) infinite;
-}
-
-@keyframes grainDrift {
-  0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(-2%, 2%); }
-  50% { transform: translate(2%, -1%); }
-  75% { transform: translate(-1%, -2%); }
+.hacker-background-overlay {
+  z-index: -1;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      rgba(4, 6, 8, 0.035) 1px,
+      transparent 2px,
+      transparent 4px
+    ),
+    linear-gradient(90deg, rgba(5, 6, 8, 0.7), rgba(5, 6, 8, 0.44) 50%, rgba(5, 6, 8, 0.72)),
+    linear-gradient(180deg, rgba(5, 6, 8, 0.42), transparent 28%, rgba(5, 6, 8, 0.48));
 }
 
 /* ==========================================================================

@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 const BOOT_PHASES = [
-  'Initializing WebGL shader',
-  'Mounting 3D viewport',
-  'Syncing scroll engine',
+  'Drawing code background',
+  'Loading portfolio content',
+  'Preparing sections',
   'Ready',
 ];
 
