@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="crimson">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,14 +7,26 @@
       name="description"
       content="Ronak Gupta — computer science and business systems undergraduate building thoughtful digital experiences."
     />
-    <meta name="theme-color" content="#080b16" />
+    <meta name="theme-color" content="#050506" />
     <title>Ronak Gupta — Code meets business</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var p = localStorage.getItem('ronak-palette');
+          if (p === 'crimson' || p === 'emerald' || p === 'arctic') {
+            document.documentElement.dataset.palette = p;
+          } else {
+            document.documentElement.dataset.palette = 'crimson';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
