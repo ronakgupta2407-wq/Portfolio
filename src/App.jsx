@@ -21,9 +21,8 @@ import { MarqueeBand, ScrollRail } from './components/MotionPrimitives.jsx';
 import {
   AboutSection,
   ContactSection,
-  JourneySection,
-  PipelineSection,
   ProjectsSection,
+  ResumeSection,
   ToolkitSection,
 } from './components/Sections.jsx';
 
@@ -32,8 +31,7 @@ const SECTIONS = [
   { id: 'about', label: 'Profile' },
   { id: 'skills', label: 'Toolkit' },
   { id: 'projects', label: 'Work' },
-  { id: 'pipeline', label: 'CI/CD' },
-  { id: 'journey', label: 'Journey' },
+  { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -41,8 +39,7 @@ const NAV_LINKS = [
   ['Profile', '#about'],
   ['Toolkit', '#skills'],
   ['Work', '#projects'],
-  ['CI/CD', '#pipeline'],
-  ['Journey', '#journey'],
+  ['Resume', '#resume'],
   ['Contact', '#contact'],
 ];
 
@@ -170,14 +167,16 @@ export default function App() {
     setLoading(true);
   }, []);
 
+  const activePalette = getPaletteConfig(palette);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="site-shell">
         <CodeBackground
-          speed={0.8}
-          opacity={0.2}
-          color="#00ff88"
-          cyanColor="#62e7ff"
+          speed={0.75}
+          opacity={0.18}
+          color={activePalette.codePrimary}
+          cyanColor={activePalette.codeSecondary}
         />
 
         <motion.div className="top-progress" style={{ scaleX: progress }} aria-hidden="true" />
@@ -251,15 +250,16 @@ export default function App() {
           <Hero
             portfolio={portfolio}
             loading={loading}
+            palette={palette}
             reduceMotion={reduceMotion}
             onOpenCommand={() => setCommandOpen(true)}
           />
 
           <MarqueeBand
             items={[
-              'Interactive Code Canvas',
+              'Full-Stack Engineering',
               'Systems Architecture',
-              'CI/CD Automation',
+              'AI & Analytics',
               'Product Strategy',
               'MITS Gwalior',
             ]}
@@ -269,6 +269,7 @@ export default function App() {
           <AboutSection portfolio={portfolio} reduceMotion={reduceMotion} />
           <ToolkitSection portfolio={portfolio} reduceMotion={reduceMotion} />
           <ProjectsSection portfolio={portfolio} reduceMotion={reduceMotion} />
+          <ResumeSection portfolio={portfolio} reduceMotion={reduceMotion} />
 
           <MarqueeBand
             items={[
@@ -281,8 +282,6 @@ export default function App() {
             reduceMotion={reduceMotion}
           />
 
-          <PipelineSection reduceMotion={reduceMotion} />
-          <JourneySection portfolio={portfolio} reduceMotion={reduceMotion} />
           <ContactSection
             portfolio={portfolio}
             palette={palette}
