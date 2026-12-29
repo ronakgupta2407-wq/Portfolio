@@ -179,6 +179,15 @@ export function AboutSection({ portfolio, reduceMotion }) {
                 </dd>
               </div>
             </dl>
+
+            <div className="spec-roles">
+              <span className="spec-roles-label">Target Roles</span>
+              <div className="spec-roles-list">
+                <span>Software Engineer</span>
+                <span>Backend Developer</span>
+                <span>Frontend Developer</span>
+              </div>
+            </div>
           </SpotlightCard>
         </ParallaxShift>
       </div>
