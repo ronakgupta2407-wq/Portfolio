@@ -5,12 +5,11 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  GitBranch,
+  FileText,
   Layers,
   Palette,
   RefreshCw,
   Search,
-  Sparkles,
   User,
   Briefcase,
   Mail,
@@ -108,14 +107,11 @@ export default function CommandMenu({
                   <Command.Item onSelect={() => jump('projects')}>
                     <Briefcase size={14} /><span>Selected Work</span><kbd>04</kbd>
                   </Command.Item>
-                  <Command.Item onSelect={() => jump('journey')}>
-                    <Sparkles size={14} /><span>Journey Timeline</span><kbd>05</kbd>
-                  </Command.Item>
-                  <Command.Item onSelect={() => jump('pipeline')}>
-                    <GitBranch size={14} /><span>CI/CD Pipeline</span><kbd>06</kbd>
+                  <Command.Item onSelect={() => jump('resume')}>
+                    <FileText size={14} /><span>Resume PDF</span><kbd>05</kbd>
                   </Command.Item>
                   <Command.Item onSelect={() => jump('contact')}>
-                    <Mail size={14} /><span>Contact &amp; Links</span><kbd>07</kbd>
+                    <Mail size={14} /><span>Contact &amp; Links</span><kbd>06</kbd>
                   </Command.Item>
                 </Command.Group>
 
