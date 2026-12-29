@@ -3,9 +3,8 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 const BOOT_PHASES = [
-  'Drawing code background',
-  'Loading portfolio content',
-  'Preparing sections',
+  'Preparing interface',
+  'Loading projects',
   'Ready',
 ];
 
@@ -14,25 +13,25 @@ export default function Loader({ onFinish, reduceMotion }) {
 
   useEffect(() => {
     if (reduceMotion) {
-      const t = window.setTimeout(onFinish, 120);
+      const t = window.setTimeout(onFinish, 100);
       return () => window.clearTimeout(t);
     }
 
-    const duration = 1750;
+    const duration = 900;
     const start = performance.now();
     let rafId = 0;
     let doneTimer = 0;
 
     const tick = (now) => {
       const raw = Math.min((now - start) / duration, 1);
-      const eased = raw === 1 ? 1 : 1 - Math.pow(2, -9.5 * raw * 0.85) * (1 - raw * 0.14);
+      const eased = raw === 1 ? 1 : 1 - Math.pow(1 - raw, 3);
       setProgress(Math.min(100, Math.round(eased * 100)));
 
       if (raw < 1) {
         rafId = window.requestAnimationFrame(tick);
       } else {
         setProgress(100);
-        doneTimer = window.setTimeout(onFinish, 220);
+        doneTimer = window.setTimeout(onFinish, 140);
       }
     };
 
@@ -43,32 +42,32 @@ export default function Loader({ onFinish, reduceMotion }) {
     };
   }, [onFinish, reduceMotion]);
 
-  const phaseIndex = progress >= 100 ? 3 : progress >= 68 ? 2 : progress >= 34 ? 1 : 0;
+  const phaseIndex = progress >= 100 ? 2 : progress >= 45 ? 1 : 0;
 
   return (
     <motion.div
       className="loader"
       initial={{ opacity: 1 }}
       exit={{ opacity: 1, pointerEvents: 'none' }}
-      transition={{ duration: reduceMotion ? 0.12 : 0.82 }}
+      transition={{ duration: reduceMotion ? 0.1 : 0.65 }}
       aria-label="Loading portfolio"
       role="status"
     >
       <motion.div
         className="loader-shutter loader-shutter-top"
         exit={{ y: '-100%' }}
-        transition={{ duration: reduceMotion ? 0.12 : 0.78, ease: [0.8, 0, 0.2, 1] }}
+        transition={{ duration: reduceMotion ? 0.1 : 0.62, ease: [0.8, 0, 0.2, 1] }}
       />
       <motion.div
         className="loader-shutter loader-shutter-bottom"
         exit={{ y: '100%' }}
-        transition={{ duration: reduceMotion ? 0.12 : 0.78, ease: [0.8, 0, 0.2, 1] }}
+        transition={{ duration: reduceMotion ? 0.1 : 0.62, ease: [0.8, 0, 0.2, 1] }}
       />
 
       <motion.div
         className="loader-frame"
         exit={{ opacity: 0, scale: 0.97 }}
-        transition={{ duration: reduceMotion ? 0.1 : 0.3 }}
+        transition={{ duration: reduceMotion ? 0.1 : 0.24 }}
       >
         <div className="loader-header">
           <div className="loader-mark-wrap">
@@ -80,9 +79,16 @@ export default function Loader({ onFinish, reduceMotion }) {
                 strokeWidth="1.25"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
-                transition={{ duration: reduceMotion ? 0.1 : 1.1, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: reduceMotion ? 0.1 : 0.65, ease: [0.22, 1, 0.36, 1] }}
               />
-              <circle cx="20" cy="20" r="3" fill="currentColor" />
+              <text
+                x="20"
+                y="24"
+                textAnchor="middle"
+                className="loader-initials"
+              >
+                RG
+              </text>
             </svg>
             <div>
               <p className="loader-title">RONAK GUPTA</p>
@@ -98,7 +104,7 @@ export default function Loader({ onFinish, reduceMotion }) {
 
         <div className="loader-center">
           <p className="loader-statement">
-            Built to stand <em>apart</em>.
+            Ronak <em>Gupta</em>
           </p>
           <div className="loader-digits">
             <span className="loader-num">{String(progress).padStart(3, '0')}</span>
