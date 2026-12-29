@@ -1,44 +1,23 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Command, Mail } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Mail } from 'lucide-react';
 import { GitHubLogo, LinkedInLogo } from './BrandIcons.jsx';
 import { MagneticWrap } from './MotionPrimitives.jsx';
 import HeroMotionOrb from './HeroMotionOrb.jsx';
 
-const ROLES = ['Software Builder', 'Problem Solver', 'Business Thinker'];
+const ROLES = [
+  'Software Engineer',
+  'Backend Developer',
+  'Frontend Developer',
+];
 
 function getMailHref(email) {
   if (!email) return '';
   return email.startsWith('mailto:') ? email : `mailto:${email}`;
 }
 
-function useIstClock() {
-  const [time, setTime] = useState(() => formatIst());
-
-  useEffect(() => {
-    const id = window.setInterval(() => setTime(formatIst()), 30000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  return time;
-}
-
-function formatIst() {
-  try {
-    return new Intl.DateTimeFormat('en-IN', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-      timeZone: 'Asia/Kolkata',
-    }).format(new Date());
-  } catch {
-    return '--:--';
-  }
-}
-
-export default function Hero({ portfolio, loading, palette, reduceMotion, onOpenCommand }) {
+export default function Hero({ portfolio, loading, palette, reduceMotion }) {
   const [roleIndex, setRoleIndex] = useState(0);
-  const istTime = useIstClock();
   const { scrollY } = useScroll();
 
   const copyY = useTransform(scrollY, [0, 720], reduceMotion ? [0, 0] : [0, 48]);
@@ -64,10 +43,7 @@ export default function Hero({ portfolio, loading, palette, reduceMotion, onOpen
           <span>OPEN TO OPPORTUNITIES</span>
         </span>
         <span className="hero-meta-sep" aria-hidden="true" />
-        <span className="hero-meta-item">GWALIOR, IN · {istTime} IST</span>
-        <span className="hero-meta-item hero-meta-right">
-          <span>MITS // CSBS</span>
-        </span>
+        <span className="hero-meta-item">GWALIOR, INDIA</span>
       </div>
 
       <div className="hero-grid">
@@ -115,14 +91,6 @@ export default function Hero({ portfolio, loading, palette, reduceMotion, onOpen
                 </motion.span>
               </AnimatePresence>
             </div>
-            <button
-              type="button"
-              className="hero-cmd-hint"
-              onClick={onOpenCommand}
-            >
-              <Command size={11} />
-              <span>Press Ctrl+K to navigate</span>
-            </button>
           </div>
 
           <div className="hero-actions">
@@ -176,7 +144,6 @@ export default function Hero({ portfolio, loading, palette, reduceMotion, onOpen
           <span className="scroll-cue-line" />
           <span>SCROLL TO EXPLORE</span>
         </a>
-        <div className="hero-coords">26.2183° N · 78.1828° E</div>
       </div>
     </section>
   );
