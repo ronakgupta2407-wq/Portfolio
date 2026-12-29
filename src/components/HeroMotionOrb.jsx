@@ -311,11 +311,6 @@ export default function HeroMotionOrb({ palette = 'crimson', reduceMotion }) {
   return (
     <div className="hero-orb-wrap" aria-hidden="true">
       <canvas ref={canvasRef} className="hero-orb-canvas" />
-      <div className="hero-orb-ring-label">
-        <span>INTERACTIVE 3D</span>
-        <span>·</span>
-        <span>MOVE CURSOR</span>
-      </div>
     </div>
   );
 }
