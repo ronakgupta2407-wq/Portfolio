@@ -252,7 +252,6 @@ export default function App() {
             loading={loading}
             palette={palette}
             reduceMotion={reduceMotion}
-            onOpenCommand={() => setCommandOpen(true)}
           />
 
           <MarqueeBand
