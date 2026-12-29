@@ -1,24 +1,17 @@
-import { useRef, useState } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Check,
-  CheckCircle2,
   Copy,
-  Database,
   Download,
+  ExternalLink,
   FileText,
-  GitBranch,
   Globe,
   GraduationCap,
   Layers,
+  Lock,
   Mail,
-  Package,
-  QrCode,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-  Zap,
 } from 'lucide-react';
 import { GitHubLogo, LinkedInLogo } from './BrandIcons.jsx';
 import {
@@ -32,6 +25,12 @@ import { PALETTES } from '../data/palettes.js';
 function getMailHref(email) {
   if (!email) return '';
   return email.startsWith('mailto:') ? email : `mailto:${email}`;
+}
+
+function resolveAsset(path) {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 }
 
 function getRawEmail(email) {
@@ -173,10 +172,10 @@ export function AboutSection({ portfolio, reduceMotion }) {
                 <dd>CS &amp; Business Systems</dd>
               </div>
               <div>
-                <dt>Pipeline</dt>
+                <dt>Status</dt>
                 <dd className="spec-online">
                   <span className="status-pulse" />
-                  <span>Auto-deployed</span>
+                  <span>Open to work</span>
                 </dd>
               </div>
             </dl>
@@ -191,6 +190,12 @@ export function ToolkitSection({ portfolio, reduceMotion }) {
   const skills = (portfolio.skills || []).map((skill) =>
     typeof skill === 'string' ? { name: skill, category: 'Core' } : skill,
   );
+  const categories = ['All', ...Array.from(new Set(skills.map((s) => s.category || 'Core')))];
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const filtered = activeCategory === 'All'
+    ? skills
+    : skills.filter((skill) => (skill.category || 'Core') === activeCategory);
 
   const slots = [
     { num: '01', name: 'Languages', detail: 'Core programming languages & problem-solving stack' },
@@ -211,25 +216,53 @@ export function ToolkitSection({ portfolio, reduceMotion }) {
       />
 
       {skills.length > 0 ? (
-        <div className="bento-skills">
-          {skills.map((skill, idx) => (
-            <motion.div
-              key={`${skill.name}-${idx}`}
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: reduceMotion ? 0 : (idx % 6) * 0.05 }}
-            >
-              <SpotlightCard className="skill-tile" data-cursor="SKILL">
-                <div className="skill-tile-top">
-                  <span className="skill-idx">{String(idx + 1).padStart(2, '0')}</span>
-                  <span className="skill-cat">{skill.category || 'Core'}</span>
-                </div>
-                <strong className="skill-name">{skill.name}</strong>
-              </SpotlightCard>
-            </motion.div>
-          ))}
-        </div>
+        <>
+          <div className="skill-filters" role="tablist" aria-label="Filter skills by category">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`skill-filter-btn${isActive ? ' is-active' : ''}`}
+                  onClick={() => setActiveCategory(cat)}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeSkillTab"
+                      className="skill-filter-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="skill-filter-label">{cat}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="bento-skills">
+            {filtered.map((skill, idx) => (
+              <motion.div
+                key={skill.name}
+                layout
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: reduceMotion ? 0 : idx * 0.025 }}
+              >
+                <SpotlightCard className="skill-tile" data-cursor="SKILL">
+                  <div className="skill-tile-top">
+                    <span className="skill-idx">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="skill-cat">{skill.category || 'Core'}</span>
+                  </div>
+                  <strong className="skill-name">{skill.name}</strong>
+                  {skill.detail && <p className="skill-detail">{skill.detail}</p>}
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </div>
+        </>
       ) : (
         <SpotlightCard className="module-index">
           <div className="module-index-head">
@@ -346,20 +379,21 @@ function ProjectTile({ project, index, reduceMotion }) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const targetUrl = project.link || project.demo || project.github || '';
   const isFeatured = Boolean(project.featured);
+  const imageSrc = resolveAsset(project.image);
 
   const handleMove = (e) => {
     if (reduceMotion || window.matchMedia('(pointer: coarse)').matches) return;
     const rect = cardRef.current?.getBoundingClientRect();
     if (!rect) return;
     setTilt({
-      x: ((e.clientY - rect.top) / rect.height - 0.5) * (isFeatured ? -2.2 : -5),
-      y: ((e.clientX - rect.left) / rect.width - 0.5) * (isFeatured ? 2.2 : 5),
+      x: ((e.clientY - rect.top) / rect.height - 0.5) * (isFeatured ? -2 : -4),
+      y: ((e.clientX - rect.left) / rect.width - 0.5) * (isFeatured ? 2 : 4),
     });
   };
 
   return (
     <ParallaxShift
-      offset={isFeatured ? 16 : index % 2 === 0 ? 14 : 30}
+      offset={isFeatured ? 14 : index % 2 === 0 ? 12 : 24}
       reduceMotion={reduceMotion}
       className={isFeatured ? 'work-span-full' : undefined}
     >
@@ -368,17 +402,30 @@ function ProjectTile({ project, index, reduceMotion }) {
         onPointerMove={handleMove}
         onPointerLeave={() => setTilt({ x: 0, y: 0 })}
         style={{ rotateX: tilt.x, rotateY: tilt.y, transformPerspective: 1000 }}
-        initial={reduceMotion ? false : { opacity: 0, y: 26 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 22 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.18 }}
-        transition={{ duration: 0.65, delay: reduceMotion ? 0 : index * 0.08 }}
+        viewport={{ once: true, amount: 0.16 }}
+        transition={{ duration: 0.55, delay: reduceMotion ? 0 : index * 0.08 }}
       >
         <SpotlightCard
           className={`work-card${isFeatured ? ' is-featured' : ''}`}
-          data-cursor={targetUrl ? 'OPEN' : 'CASE'}
+          data-cursor={targetUrl ? 'OPEN' : 'VIEW'}
         >
-          <div className="work-visual" aria-hidden="true">
-            <div className="work-grid-overlay" />
+          <div className={`work-visual${imageSrc ? ' has-image' : ''}`}>
+            {imageSrc ? (
+              <>
+                <img
+                  src={imageSrc}
+                  alt={project.imageAlt || `${project.name} preview`}
+                  className="work-photo"
+                  loading="lazy"
+                />
+                <div className="work-photo-scrim" aria-hidden="true" />
+              </>
+            ) : (
+              <div className="work-grid-overlay" aria-hidden="true" />
+            )}
+
             <div className="work-visual-top">
               <span className="work-code">CASE // 0{index + 1}</span>
               <div className="work-badges">
@@ -387,54 +434,15 @@ function ProjectTile({ project, index, reduceMotion }) {
               </div>
             </div>
 
-            {project.visual === 'contextiq' ? (
-              <div className="contextiq-preview">
-                <div className="if-node if-router">
-                  <Sparkles size={13} />
-                  <span>Query Router · Vercel / Render</span>
-                </div>
-                <div className="if-split-lines" aria-hidden="true">
-                  <span />
-                  <span />
-                </div>
-                <div className="if-branches">
-                  <div className="if-branch">
-                    <FileText size={15} />
-                    <strong>RAG Pipeline</strong>
-                    <span>Docs → Embeddings → Gemini</span>
-                  </div>
-                  <div className="if-branch">
-                    <Database size={15} />
-                    <strong>Text-to-SQL</strong>
-                    <span>Natural Language → SQL → Charts</span>
-                  </div>
-                </div>
-                <div className="if-node if-output">
-                  <span>Unified Answer &amp; Visual Insights</span>
-                </div>
-              </div>
-            ) : isFeatured && project.modules?.length ? (
-              <div className="scanpay-preview">
-                <div className="scanpay-qr-chip">
-                  <QrCode size={42} strokeWidth={1.35} />
-                  <span>EXIT QR PASS</span>
-                </div>
-                <div className="scanpay-status-pair">
-                  <span className="scanpay-badge is-valid">
-                    <ShieldCheck size={14} /> VERIFIED
-                  </span>
-                  <span className="scanpay-badge is-flagged">
-                    <ShieldAlert size={14} /> FLAGGED
-                  </span>
-                </div>
-              </div>
-            ) : (
-              <span className="work-monogram">{project.name.slice(0, 2).toUpperCase()}</span>
+            {!imageSrc && (
+              <span className="work-monogram" aria-hidden="true">
+                {project.name.slice(0, 2).toUpperCase()}
+              </span>
             )}
 
             <div className="work-visual-foot">
-              <span>{project.visual === 'contextiq' ? 'DUAL-PIPELINE ARCHITECTURE' : project.year || 'FULL-STACK ARCHITECTURE'}</span>
-              <span>{project.modules ? `${project.modules.length} ${project.visual === 'contextiq' ? 'COMPONENTS' : 'ROLE MODULES'}` : '↗'}</span>
+              <span>{project.year || project.category || 'FEATURED BUILD'}</span>
+              <span>{project.modules ? `${project.modules.length} MODULES` : '↗'}</span>
             </div>
           </div>
 
@@ -525,144 +533,140 @@ function ProjectTile({ project, index, reduceMotion }) {
   );
 }
 
-export function PipelineSection({ reduceMotion }) {
-  const stages = [
-    { icon: GitBranch, step: '01', name: 'Push to main', detail: 'GitHub Actions trigger' },
-    { icon: Package, step: '02', name: 'npm ci', detail: 'Deterministic install' },
-    { icon: ShieldCheck, step: '03', name: 'ESLint Check', detail: 'Zero-warning gate' },
-    { icon: Zap, step: '04', name: 'Vite Build', detail: 'Optimized dist bundle' },
-    { icon: Globe, step: '05', name: 'GitHub Pages', detail: 'Automated live deploy' },
-  ];
+export function ResumeSection({ portfolio, reduceMotion }) {
+  const resumeHref = resolveAsset(portfolio.links.resume || 'resume.pdf');
+  const isExternal = /^https?:\/\//i.test(portfolio.links.resume || '');
+  const [availability, setAvailability] = useState(isExternal ? 'ready' : 'checking');
+
+  useEffect(() => {
+    if (isExternal) {
+      setAvailability('ready');
+      return undefined;
+    }
+
+    const controller = new AbortController();
+    fetch(resumeHref, { method: 'HEAD', signal: controller.signal })
+      .then((res) => {
+        const type = (res.headers.get('content-type') || '').toLowerCase();
+        setAvailability(res.ok && type.includes('pdf') ? 'ready' : 'missing');
+      })
+      .catch((err) => {
+        if (err.name !== 'AbortError') setAvailability('missing');
+      });
+
+    return () => controller.abort();
+  }, [isExternal, resumeHref]);
+
+  const ready = availability === 'ready';
 
   return (
-    <section className="section-wrap section-space" id="pipeline">
+    <section className="section-wrap section-space" id="resume">
       <SectionHeader
         index="04"
-        eyebrow="AUTOMATED DELIVERY"
-        title="Continuous"
-        accent="deployment."
-        note="Every push to main runs through automated checks before going live."
+        eyebrow="CURRICULUM VITAE"
+        title="Resume,"
+        accent="ready to review."
+        note="Read-only for visitors. Updates are published securely through GitHub."
         reduceMotion={reduceMotion}
       />
 
-      <SpotlightCard className="pipeline-shell">
-        <div className="pipeline-header">
-          <div className="pipeline-status">
-            <CheckCircle2 size={15} />
-            <span>GITHUB ACTIONS · WORKFLOW ACTIVE</span>
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.18 }}
+        transition={{ duration: 0.55 }}
+      >
+        <SpotlightCard className="resume-shell">
+          <div className="resume-bar">
+            <div className="resume-bar-meta">
+              <FileText size={15} className="accent-text" />
+              <span>RONAK-GUPTA-RESUME.PDF</span>
+            </div>
+            <div className="resume-bar-security">
+              <Lock size={12} />
+              <span>Read-only · Owner-managed</span>
+            </div>
           </div>
-          <span className="pipeline-file">.github/workflows/deploy.yml</span>
-        </div>
 
-        <div className="pipeline-flow">
-          {stages.map((stage, idx) => {
-            const Icon = stage.icon;
-            return (
-              <motion.div
-                key={stage.step}
-                className="pipeline-node"
-                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, delay: reduceMotion ? 0 : idx * 0.08 }}
+          {ready ? (
+            <div className="resume-viewer">
+              <object
+                data={`${resumeHref}#toolbar=0&navpanes=0&view=FitH`}
+                type="application/pdf"
+                className="resume-object"
+                aria-label="Preview of Ronak Gupta's resume PDF"
               >
-                <div className="pipeline-node-top">
-                  <span className="pipeline-icon">
-                    <Icon size={16} />
-                  </span>
-                  <span className="pipeline-step">{stage.step}</span>
+                <div className="resume-fallback">
+                  <FileText size={32} className="accent-text" />
+                  <p>Your browser can&apos;t display the inline PDF preview.</p>
+                  <a
+                    className="btn btn-primary"
+                    href={resumeHref}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <ExternalLink size={15} />
+                    <span>Open PDF in new tab</span>
+                  </a>
                 </div>
-                <h3>{stage.name}</h3>
-                <p>{stage.detail}</p>
-                {idx < stages.length - 1 && (
-                  <span className="pipeline-connector" aria-hidden="true">
-                    <i />
-                  </span>
-                )}
-              </motion.div>
-            );
-          })}
-        </div>
+              </object>
+            </div>
+          ) : (
+            <div className="resume-empty">
+              <div className="resume-empty-icon" aria-hidden="true">
+                <FileText size={28} />
+              </div>
+              <h3>{availability === 'checking' ? 'Checking for published resume…' : 'Resume PDF awaiting upload'}</h3>
+              <p>
+                Once you add <code>public/resume.pdf</code> to your GitHub repository and push
+                to <code>main</code>, GitHub Actions publishes it here automatically with an
+                inline preview. No passwords or secret keys are stored in the front-end.
+              </p>
+            </div>
+          )}
 
-        <div className="pipeline-foot">
-          <span>Branch: <strong>main</strong></span>
-          <span>Runtime: <strong>Node 20 · Ubuntu</strong></span>
-          <span>Concurrency: <strong>Cancel-in-progress</strong></span>
-        </div>
-      </SpotlightCard>
-    </section>
-  );
-}
-
-export function JourneySection({ portfolio, reduceMotion }) {
-  const timelineRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 75%', 'end 65%'],
-  });
-  const spineScale = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.2 });
-
-  const entries = [
-    {
-      type: 'EDUCATION',
-      year: formatGraduationYear(portfolio.education.graduationYear),
-      title: portfolio.education.degree,
-      description: portfolio.education.institution,
-      icon: 'edu',
-    },
-    ...(portfolio.achievements || []).map((item) => ({
-      type: item.type || 'MILESTONE',
-      year: item.year || '',
-      title: item.title,
-      description: item.description,
-      icon: 'spark',
-    })),
-  ];
-
-  return (
-    <section className="section-wrap section-space" id="journey">
-      <SectionHeader
-        index="05"
-        eyebrow="JOURNEY"
-        title="Always"
-        accent="evolving."
-        note="Tracking education, milestones, and technical depth over time."
-        reduceMotion={reduceMotion}
-      />
-
-      <div ref={timelineRef} className="timeline-wrap">
-        <div className="timeline-spine-track" aria-hidden="true">
-          <motion.div
-            className="timeline-spine-fill"
-            style={{ scaleY: reduceMotion ? 1 : spineScale }}
-          />
-        </div>
-
-        <div className="timeline-list">
-          {entries.map((entry, idx) => (
-            <motion.article
-              key={`${entry.title}-${idx}`}
-              className="timeline-item"
-              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: reduceMotion ? 0 : idx * 0.08 }}
-            >
-              <span className="timeline-node" aria-hidden="true">
-                {entry.icon === 'edu' ? <GraduationCap size={14} /> : <Sparkles size={13} />}
-              </span>
-              <SpotlightCard className="timeline-card">
-                <div className="timeline-head">
-                  <span className="timeline-type">{entry.type}</span>
-                  <span className="timeline-year">{entry.year}</span>
-                </div>
-                <h3>{entry.title}</h3>
-                {entry.description && <p>{entry.description}</p>}
-              </SpotlightCard>
-            </motion.article>
-          ))}
-        </div>
-      </div>
+          <div className="resume-actions">
+            {ready ? (
+              <>
+                <MagneticWrap reduceMotion={reduceMotion}>
+                  <a
+                    className="btn btn-primary"
+                    href={resumeHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor="VIEW"
+                  >
+                    <ExternalLink size={15} />
+                    <span>View Resume</span>
+                  </a>
+                </MagneticWrap>
+                <MagneticWrap reduceMotion={reduceMotion}>
+                  <a
+                    className="btn btn-ghost"
+                    href={resumeHref}
+                    download="Ronak-Gupta-Resume.pdf"
+                    data-cursor="SAVE"
+                  >
+                    <Download size={15} />
+                    <span>Download Resume</span>
+                  </a>
+                </MagneticWrap>
+              </>
+            ) : (
+              <>
+                <button type="button" className="btn btn-primary" disabled>
+                  <ExternalLink size={15} />
+                  <span>View Resume</span>
+                </button>
+                <button type="button" className="btn btn-ghost" disabled>
+                  <Download size={15} />
+                  <span>Download Resume</span>
+                </button>
+              </>
+            )}
+          </div>
+        </SpotlightCard>
+      </motion.div>
     </section>
   );
 }
@@ -687,7 +691,7 @@ export function ContactSection({ portfolio, palette, onSelectPalette, reduceMoti
     <section className="section-wrap section-space contact-space" id="contact">
       <SpotlightCard className="contact-panel">
         <div className="section-head-meta">
-          <span className="section-index">06</span>
+          <span className="section-index">05</span>
           <span className="section-rule" aria-hidden="true" />
           <span className="section-eyebrow">CONTACT</span>
         </div>
@@ -745,7 +749,7 @@ export function ContactSection({ portfolio, palette, onSelectPalette, reduceMoti
               </a>
             )}
             {portfolio.links.resume && (
-              <a className="social-pill" href={portfolio.links.resume} target="_blank" rel="noreferrer">
+              <a className="social-pill" href="#resume">
                 <Download size={14} /><span>Resume</span><ArrowUpRight size={12} />
               </a>
             )}
@@ -772,7 +776,7 @@ export function ContactSection({ portfolio, palette, onSelectPalette, reduceMoti
         <a href="#home" className="footer-brand">
           Ronak <em>Gupta</em>
         </a>
-        <p className="footer-meta">MITS Gwalior · Shipped via GitHub Actions</p>
+        <p className="footer-meta">MITS Gwalior · {new Date().getFullYear()}</p>
         <a href="#home" className="footer-top" data-cursor="TOP">
           Back to top <ArrowUpRight size={13} />
         </a>
